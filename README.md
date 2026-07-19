@@ -184,27 +184,27 @@ Uses `locked = 1/2` instead of gas-efficient transient storage pattern.
 
 ## Summary
 
-**Critical (1)**
-• CRITICAL-1 — OWR: Reentrancy in PUSH mode locks all ETH
+### Critical (1)
+- CRITICAL-1 — OWR: Reentrancy in PUSH mode locks all ETH
 
-**High (4)**
-• HIGH-1 — OVM: Underflow bricks distributions
-• HIGH-2 — OVM: Silent refund failure traps ETH
-• HIGH-3 — Charon: DKG noopVerifier bypasses sig checks
-• HIGH-4 — Charon: No app-layer message auth
+### High (4)
+- HIGH-1 — OVM: Underflow bricks distributions
+- HIGH-2 — OVM: Silent refund failure traps ETH
+- HIGH-3 — Charon: DKG noopVerifier bypasses sig checks
+- HIGH-4 — Charon: No app-layer message auth
 
-**Medium (5)**
-• MEDIUM-1 — OVM: Excess fees become rewards
-• MEDIUM-2 — OVM: Fee return data unvalidated
-• MEDIUM-3 — Charon: Relay fully trusted
-• MEDIUM-4 — Charon: Missing ResourceManager
-• MEDIUM-5 — Charon: DKG step sync unbounded
+### Medium (5)
+- MEDIUM-1 — OVM: Excess fees become rewards
+- MEDIUM-2 — OVM: Fee return data unvalidated
+- MEDIUM-3 — Charon: Relay fully trusted
+- MEDIUM-4 — Charon: Missing ResourceManager
+- MEDIUM-5 — Charon: DKG step sync unbounded
 
-**Low / Info (4)**
-• LOW-1 — OVM: Old ReentrancyGuard pattern
-• LOW-2 — OVM: No BLS curve validation
-• LOW-3 — Lido: No stETH→wstETH slippage
-• LOW-4 — Charon: Combine tool key recovery
+### Low / Info (4)
+- LOW-1 — OVM: Old ReentrancyGuard pattern
+- LOW-2 — OVM: No BLS curve validation
+- LOW-3 — Lido: No stETH→wstETH slippage
+- LOW-4 — Charon: Combine tool key recovery
 
 ## Recommendations Summary
 
