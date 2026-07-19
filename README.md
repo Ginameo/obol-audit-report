@@ -6,7 +6,6 @@
 **Bounty Program:** https://docs.obol.org/advanced-and-troubleshooting/security/bug-bounty  
 **Submission:** Responsible Disclosure via security@obol.tech
 
----
 
 ## Executive Summary
 
@@ -16,7 +15,6 @@ The most impactful finding is a **reentrancy vulnerability in the OptimisticWith
 
 On the Charon side, the most concerning finding is the **DKG noopVerifier** that bypasses all partial signature verification during the ceremony, combined with **no application-layer message authentication** on P2P streams.
 
----
 
 ## Scope
 
@@ -36,7 +34,6 @@ On the Charon side, the most concerning finding is the **DKG noopVerifier** that
 - Relay communication
 - ENR key management
 
----
 
 ## Findings: Smart Contracts
 
@@ -81,7 +78,6 @@ owr.distributeFunds();
 - Update `fundsPendingWithdrawal` BEFORE external calls in all modes, not just PULL
 - Reorder state updates to follow checks-effects-interactions in PUSH mode
 
----
 
 ### [HIGH-1] OVM — Underflow Bricks Distributions When Invariant Broken
 
@@ -99,7 +95,6 @@ If `fundsPendingWithdrawal > address(this).balance` (e.g., via `selfdestruct` ET
 
 **Remediation:** Use explicit check: `require(currentbalance >= _memoryFundsPendingWithdrawal, "invariant broken")`
 
----
 
 ### [HIGH-2] OVM — _refundExcessFee Silent Failure Traps Excess ETH
 
@@ -113,7 +108,6 @@ When `consolidate()` or `withdraw()` is called with `msg.value > totalFeeRequire
 
 **Remediation:** Either revert on refund failure, or credit the excess to the caller's pull balance.
 
----
 
 ### [HIGH-3] Charon — DKG NoopVerifier Bypasses All Partial Signature Verification
 
@@ -132,7 +126,6 @@ parsigex.WithVerifyFunc(func(...) error { return nil })) // noop verifier
 
 **Impact:** Byzantine operators can inject invalid partial signatures, corrupting aggregated deposit data signatures or lock hash. Can stall or corrupt the DKG ceremony.
 
----
 
 ### [HIGH-4] Charon — No Application-Layer Message Authentication on P2P
 
@@ -145,7 +138,6 @@ The P2P receive handler relies entirely on libp2p's noise transport security. Af
 
 **Impact:** If the noise layer is compromised (via relay MITM or implementation bug), there is zero defense in depth. A compromised relay can inject arbitrary consensus/DKG messages.
 
----
 
 ## Findings: Medium Severity
 
@@ -174,7 +166,6 @@ No `ResourceManager` configured. No connection/stream/memory limits. `maxMsgSize
 **Component:** `dkg/sync/server.go`  
 Steps advance via simple integer counter without hash chain or state commitment. Byzantine peer can skip actual key generation but report completion, causing peers to sign for unverified keys.
 
----
 
 ## Findings: Low Severity / Informational
 
@@ -190,28 +181,30 @@ Uses `locked = 1/2` instead of gas-efficient transient storage pattern.
 ### [LOW-4] Charon — Combine Tool Reconstructs Full BLS Private Keys
 `cmd/combine/combine.go` — legitimate feature but represents critical exfiltration vector if filesystem access obtained.
 
----
 
-## Summary Table
+## Summary
 
-| ID | Severity | Component | Description |
-|----|----------|-----------|-------------|
-| CRITICAL-1 | Critical | OWR | Reentrancy in PUSH mode locks all ETH |
-| HIGH-1 | High | OVM | Underflow bricks distributions |
-| HIGH-2 | High | OVM | Silent refund failure traps ETH |
-| HIGH-3 | High | Charon | DKG noopVerifier bypasses sig checks |
-| HIGH-4 | High | Charon | No app-layer message auth |
-| MEDIUM-1 | Medium | OVM | Excess fees become rewards |
-| MEDIUM-2 | Medium | OVM | Fee return data unvalidated |
-| MEDIUM-3 | Medium | Charon | Relay fully trusted |
-| MEDIUM-4 | Medium | Charon | Missing ResourceManager |
-| MEDIUM-5 | Medium | Charon | DKG step sync unbounded |
-| LOW-1 | Low | OVM | Old ReentrancyGuard pattern |
-| LOW-2 | Low | OVM | No BLS curve validation |
-| LOW-3 | Low | Lido | No stETH→wstETH slippage |
-| LOW-4 | Info | Charon | Combine tool key recovery |
+**Critical (1)**
+• CRITICAL-1 — OWR: Reentrancy in PUSH mode locks all ETH
 
----
+**High (4)**
+• HIGH-1 — OVM: Underflow bricks distributions
+• HIGH-2 — OVM: Silent refund failure traps ETH
+• HIGH-3 — Charon: DKG noopVerifier bypasses sig checks
+• HIGH-4 — Charon: No app-layer message auth
+
+**Medium (5)**
+• MEDIUM-1 — OVM: Excess fees become rewards
+• MEDIUM-2 — OVM: Fee return data unvalidated
+• MEDIUM-3 — Charon: Relay fully trusted
+• MEDIUM-4 — Charon: Missing ResourceManager
+• MEDIUM-5 — Charon: DKG step sync unbounded
+
+**Low / Info (4)**
+• LOW-1 — OVM: Old ReentrancyGuard pattern
+• LOW-2 — OVM: No BLS curve validation
+• LOW-3 — Lido: No stETH→wstETH slippage
+• LOW-4 — Charon: Combine tool key recovery
 
 ## Recommendations Summary
 
@@ -224,6 +217,5 @@ Uses `locked = 1/2` instead of gas-efficient transient storage pattern.
 7. **Add libp2p ResourceManager** — Prevent resource exhaustion
 8. **Add cryptographic binding to DKG steps** — Prevent step skipping
 
----
 
 *Report prepared by independent security researcher. Submitted as responsible disclosure to Obol Network security team.*
