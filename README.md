@@ -1,4 +1,4 @@
-# Obol Network — Comprehensive Security Audit Report
+# Obol Network Security Audit Report
 
 **Audit Date:** July 19, 2026  
 **Auditor:** Independent Security Researcher  
